@@ -1,0 +1,31 @@
+1. Sticky Header Logic
+The requirement was a header that appears after the first fold with smooth transitions.
+
+Mechanism: I used the Intersection Observer API. This is superior to the traditional window.onscroll event because it doesn't run code every millisecond, saving CPU and battery life.
+
+Behavior: The observer watches the #hero section. As soon as that section is no longer "intersecting" with the viewport (meaning you've scrolled past it), a header-sticky class is added.
+
+Animation: In the CSS, I used transform: translateY(-100%) for the sticky state and then transitioned it to 0 using a cubic-bezier timing function. This creates that "premium slide-down" effect from the Figma file.
+
+2. Image Carousel with Zoom
+The requirement was an interactive zoom that matches professional design standards.
+
+Point-Based Zoom: Instead of a simple enlargement, I implemented coordinate-tracking zoom.
+
+How it works: The JavaScript listens for the mousemove event inside the product gallery. It calculates the mouse's X and Y coordinates as percentages (0% to 100%).
+
+Effect: It sets the CSS transform-origin to those percentages. This ensures that if you hover over the top-left corner of a pipe, the image zooms into that exact corner, rather than just zooming from the center.
+
+3. Responsive Modal System
+The screenshots showed two distinct modals with blurred backgrounds.
+
+Backdrop Blur: I utilized the modern CSS property backdrop-filter: blur(8px). This applies a hardware-accelerated Gaussian blur to the content behind the modal, creating the "frosted glass" look from the design.
+
+Animation: I added a keyframe animation called slideUp to the modal cards, so they don't just "pop" in, but float up from the bottom for a smoother user experience.
+
+4. Code Quality & Performance
+Semantic HTML: Used tags like <header>, <main>, and <section> to ensure the site is accessible to screen readers and SEO-friendly.
+
+CSS Flexbox & Grid: Used Grid for the Hero and Footer layouts to ensure perfect alignment, and Flexbox for the navigation and form rows.
+
+Mobile First: The CSS includes @media queries that stack the columns vertically on tablets and mobile phones, ensuring the page remains pixel-perfect regardless of device size.
